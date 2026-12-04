@@ -17,6 +17,8 @@
 
 **DNA は進化する**: 失敗や指摘は「気をつける」で終わらせず、テスト・ゲート・hook に変え、ここに 1 行足す。
 
+- 刻んだ例: DB を立て忘れて `make check` のテストが落ちた → `make check` が Docker の postgres を自分で立てる（2026-12-05）。
+
 ## 停止条件
 
 `make check` が緑なら 1 回の作業は終わり。中身は Makefile が正（docs の検査・Go の整形 / vet / テスト・画面の検査）。本番ビルドまでの確認は節目に `make verify`。
