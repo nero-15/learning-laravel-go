@@ -1,7 +1,8 @@
 # 02. Laravel の頭を Go の頭に切り替える
 
 PHP の Laravel に慣れた人が Laravel Go で最初につまずく「前提の違い」と、Laravel の部品が Laravel Go で何になるかの対応表。
-状態: current（`go.laravel.com` v0.2.0 の同梱 docs と照合済み）
+状態: current（公式 docs v0.2.0 と照合済み）
+出典: [context](https://laravel.com/go/docs/context)・[services](https://laravel.com/go/docs/services)・[configuration](https://laravel.com/go/docs/configuration)・[structure](https://laravel.com/go/docs/structure)
 
 ## 結論（覚えるのは 4 つ）
 
@@ -24,7 +25,7 @@ func (u *User) ProfileURL(ctx context.Context) (string, error) {
 }
 ```
 
-- 自分の関数の引数は `*web.Request` でなく **`context.Context`** にする。そうすれば job・コマンド・テストからも呼べる（同梱 docs `context.md`）。
+- 自分の関数の引数は `*web.Request` でなく **`context.Context`** にする。そうすれば job・コマンド・テストからも呼べる（公式 docs [context](https://laravel.com/go/docs/context)）。
 - `context.Background()` を渡すと、アプリが入っていないので Laravel の関数は panic する（どの context を渡すべきかをメッセージで教えてくれる）。
 - グローバルが無いので、**テストごとに別のアプリを組み立てて並列に流せる**。これが一番の利点。
 
@@ -47,7 +48,7 @@ invoices, err := services.From(r).Billing.Invoices(r)
 
 `register()` / `boot()` に当たるのは `bootstrap/app.go` の `Configure`・`Register` など。DB・キャッシュ・メール・queue のような枠組みの部品はサービスに入れなくてよい（`db.Table(...)`・`mail.To(...)` のように、それぞれのパッケージの関数に ctx を渡して使う）。
 
-> **常駐プロセスの注意**: サービスは全要求で共有される。だから同時に使っても安全な作りにし、要求ごとの値は引数で渡す（同梱 docs `structure.md` の警告）。
+> **常駐プロセスの注意**: サービスは全要求で共有される。だから同時に使っても安全な作りにし、要求ごとの値は引数で渡す（公式 docs [structure](https://laravel.com/go/docs/structure) の警告）。
 
 ## 2. 例外の代わりにエラーの戻り値
 

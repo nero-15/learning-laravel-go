@@ -1,7 +1,8 @@
 # 05. モデル・問い合わせ・migration
 
 Eloquent に慣れた人向けに、Laravel Go の ORM（モデル）・クエリビルダー・migration・seed の書き方と、Eloquent との違い。
-状態: current（`go.laravel.com` v0.2.0 の同梱 docs `models.md`・`model-relationships.md`・`queries.md`・`migrations.md`・`seeding.md` と照合済み）
+状態: current（公式 docs v0.2.0 と照合済み）
+出典: [models](https://laravel.com/go/docs/models)・[model-relationships](https://laravel.com/go/docs/model-relationships)・[queries](https://laravel.com/go/docs/queries)・[migrations](https://laravel.com/go/docs/migrations)・[seeding](https://laravel.com/go/docs/seeding)
 
 ## 結論
 
@@ -60,7 +61,7 @@ posts, err := model.Query[models.Post]().
 | `->first()` / `->sole()` | `.First(ctx)` / `.Sole(ctx)` |
 | `->with('user')` | `.With("user")`（リレーションの名前は `json` タグと同じ） |
 | ルートモデル結合 | `model.FromRoute[models.Post](r, "post")`（`With` と組むなら `model.Query[...]().With(...).FromRoute(r, "post")`） |
-| `->paginate()` | ページングの関数がある（同梱 docs `pagination.md`） |
+| `->paginate()` | ページングの関数がある（公式 docs [pagination](https://laravel.com/go/docs/pagination)） |
 | ローカルスコープ | `func Popular(q *model.Builder[Post]) *model.Builder[Post]` を書き、`.Scope(models.Popular)` |
 | `->chunkById()` / `->lazyById()` | `.ChunkByID(...)` / `.LazyByID(...)` |
 | `DB::table('users')` | `db.Table("users").Count(ctx)` |
@@ -79,7 +80,7 @@ deleted, err := model.Destroy[models.Post](r, ids...)          // 主キーで�
 
 - トランザクション: `db.Transaction(ctx, func(ctx context.Context) error { ... })`。**中では渡された `ctx` を使う**（それがトランザクションを運ぶ）。
 - **hook**: `Creating` などのポインタのメソッドをモデルに書くと、1 件の書き込みの前に流れる（エラーを返せば書き込みを止める）。Eloquent の observer / イベントに当たるモデルのイベントもある。
-- 論理削除: 列を作る `table.SoftDeletes()` はある。ただし同梱 docs のモデルの章に、`SoftDeletes` トレイトのような**自動の絞り込みの説明は見当たらない**（未確定。使うときに確かめる）。
+- 論理削除: 列を作る `table.SoftDeletes()` はある。ただし公式 docs の [models](https://laravel.com/go/docs/models)に、`SoftDeletes` トレイトのような**自動の絞り込みの説明は見当たらない**（未確定。使うときに確かめる）。
 
 ## migration
 

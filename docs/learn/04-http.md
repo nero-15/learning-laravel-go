@@ -1,7 +1,8 @@
 # 04. ルート・ハンドラ・検証・応答・Inertia
 
 Laravel Go で HTTP の要求を受けて画面か JSON を返すまでを、1 つの資源（posts）を例に書く。
-状態: current（`go.laravel.com` v0.2.0 の同梱 docs `routing.md`・`handlers.md`・`requests.md`・`validation.md`・`responses.md`・`inertia.md` と照合済み）
+状態: current（公式 docs v0.2.0 と照合済み）
+出典: [routing](https://laravel.com/go/docs/routing)・[handlers](https://laravel.com/go/docs/handlers)・[requests](https://laravel.com/go/docs/requests)・[validation](https://laravel.com/go/docs/validation)・[responses](https://laravel.com/go/docs/responses)・[inertia](https://laravel.com/go/docs/inertia)・[authorization](https://laravel.com/go/docs/authorization)
 
 ## ルート
 
