@@ -14,10 +14,6 @@
 !.env.example
 .claude/settings.local.json
 
-# ローカルの SQLite
-/storage/*.sqlite
-/storage/*.sqlite-*
-
 # 道具の出力
 coverage.out
 __pycache__/

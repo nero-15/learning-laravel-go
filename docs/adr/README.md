@@ -6,6 +6,7 @@
 ## 一覧
 
 - [0001-laravel-go-conventions-first.md](0001-laravel-go-conventions-first.md) — コードの形は Laravel Go の作法に従い、開発の決まりは最小限にする
+- [0002-docker-for-local-and-production.md](0002-docker-for-local-and-production.md) — 手元の環境も本番のイメージも Docker で作る（PostgreSQL 17・Go 1.27.4・Node 26.14.0）
 
 ## 起票の作法
 

@@ -1,0 +1,63 @@
+# 手元の環境を丸ごと Docker で立てる。本番と同じイメージ・同じ順番（DB → migrate → app / queue / scheduler）。
+#   make up    — 全部を立てる（アプリは http://localhost:8080）
+#   make dev   — DB だけ立て、アプリは手元の laravel dev（ホットリロード・http://127.0.0.1:8000）
+#   make down  — 止める（データは volume に残る）
+x-app: &app
+    build: .
+    image: learning-laravel-go:local
+    env_file:
+        - path: .env
+          required: false
+    environment:
+        APP_ENV: production
+        APP_DEBUG: 'false'
+        APP_URL: http://localhost:8080
+        DATABASE_URL: postgres://postgres@postgres/laravel
+    depends_on:
+        migrate:
+            condition: service_completed_successfully
+
+services:
+    postgres:
+        image: postgres:17
+        environment:
+            POSTGRES_USER: postgres
+            POSTGRES_DB: laravel
+            # 手元専用（127.0.0.1 だけで待ち受ける）なので、パスワードなしで .env.example の既定の URL に合わせる。
+            POSTGRES_HOST_AUTH_METHOD: trust
+        ports:
+            - '127.0.0.1:5432:5432'
+        volumes:
+            - postgres-data:/var/lib/postgresql/data
+        healthcheck:
+            test: ['CMD', 'pg_isready', '-U', 'postgres']
+            interval: 2s
+            timeout: 3s
+            retries: 30
+
+    migrate:
+        <<: *app
+        command: ['migrate', '--force']
+        restart: 'no'
+        depends_on:
+            postgres:
+                condition: service_healthy
+
+    app:
+        <<: *app
+        ports:
+            - '127.0.0.1:8080:8000'
+        restart: unless-stopped
+
+    queue:
+        <<: *app
+        command: ['queue:work']
+        restart: unless-stopped
+
+    scheduler:
+        <<: *app
+        command: ['schedule:work']
+        restart: unless-stopped
+
+volumes:
+    postgres-data:
