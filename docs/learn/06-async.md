@@ -1,7 +1,8 @@
 # 06. 裏の処理 — task・queue・workflow
 
 「応答を待たせたくない仕事」を Laravel Go でどこに置くかと、PHP の Laravel には無い 2 つの道具（task と workflow）。
-状態: current（`go.laravel.com` v0.2.0 の同梱 docs `tasks.md`・`context.md`・`queues.md`・`workflows.md` と照合済み）
+状態: current（公式 docs v0.2.0 と照合済み）
+出典: [tasks](https://laravel.com/go/docs/tasks)・[context](https://laravel.com/go/docs/context)・[queues](https://laravel.com/go/docs/queues)・[workflows](https://laravel.com/go/docs/workflows)
 
 ## 結論: どれを使うか
 

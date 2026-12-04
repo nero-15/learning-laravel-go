@@ -1,7 +1,8 @@
 # 07. テスト
 
 Laravel の機能テスト（`$this->get(...)->assertOk()`）に慣れた人向けに、Laravel Go のテストの書き方と流し方。
-状態: current（`go.laravel.com` v0.2.0 の同梱 docs `testing.md`・`development.md` と照合済み）
+状態: current（公式 docs v0.2.0 と照合済み）
+出典: [testing](https://laravel.com/go/docs/testing)・[development](https://laravel.com/go/docs/development)
 
 ## 結論
 
@@ -45,7 +46,7 @@ func TestTheWelcomePageRenders(t *testing.T) {
 | `assertDatabaseHas` | `client.AssertDatabaseHas("imports", db.Values{"id": 7, "status": "failed"})` |
 | `RefreshDatabase` トレイト | `tests.New` に最初から入っている `laraveltest.RefreshDatabase` |
 | `Mail::fake()`・`Queue::fake()` | `mailtest.New(client)`・`queuetest.New(client)` など（アサーションは `emails.AssertSent[mails.OrderConfirmed]()` のように型で指す） |
-| `$this->travel(...)` | 時刻を進める補助がある（同梱 docs `testing.md` の Time travel） |
+| `$this->travel(...)` | 時刻を進める補助がある（公式 docs [testing](https://laravel.com/go/docs/testing) の Time travel） |
 
 ## DB はどうなるか
 
@@ -61,7 +62,7 @@ func TestTheWelcomePageRenders(t *testing.T) {
 
 - **計算だけの関数**（送料の計算など）は、アプリが要らない。同じパッケージに、ふつうの Go のテストを置く。
 - **ctx を取る関数**（listener・モデルの hook・job の中身など）は、`client.Context()` を渡して直接呼ぶ。クライアントのアプリ・偽物・トランザクションがそのまま効く。
-- **外部のサービス**は、`services` のフィールドをテストのアプリでだけ偽物に差し替えられる（同梱 docs `testing.md` の Replacing dependencies）。アプリはテストごとに別なので、元に戻す手間が無い。
+- **外部のサービス**は、`services` のフィールドをテストのアプリでだけ偽物に差し替えられる（公式 docs [testing](https://laravel.com/go/docs/testing) の Replacing dependencies）。アプリはテストごとに別なので、元に戻す手間が無い。
 
 ## 流し方
 

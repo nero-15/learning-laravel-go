@@ -5,7 +5,9 @@ learning-laravel-go の学習ノートと開発の決まり。**このページ�
 
 ## learn/ — Laravel を知っている人のための Laravel Go 入門（上から順に読む）
 
-正は `go.laravel.com` に同梱の英語の docs（`$(go env GOMODCACHE)/go.laravel.com@v0.2.0/docs/`）。ここはそれを Laravel との対比で日本語にまとめたもの。版を上げたら照合し直す。
+正は公式 docs（https://laravel.com/go/docs/installation から辿れる英語の docs）。ここはそれを Laravel との対比で日本語にまとめたもの。各ノートの冒頭の「出典」から原文へ飛べる。
+
+照合した版は v0.2.0。Web 版は最新を表示するので、手元の go.mod の版と食い違ったら、その版に同梱の docs（`$(go env GOMODCACHE)/go.laravel.com@<版>/docs/`）を正にする。
 
 1. [01-what-is-laravel-go.md](learn/01-what-is-laravel-go.md) — 何者か・何が入っているか・PHP 版と根本的に違う 5 点・動かし方
 2. [02-php-to-go.md](learn/02-php-to-go.md) — context・エラーの戻り値・常駐プロセス・一覧への登録。Laravel の部品との対応表と Go の言葉

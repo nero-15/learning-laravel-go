@@ -1,7 +1,8 @@
 # 01. Laravel Go とは何か
 
 Laravel Go が何で、PHP の Laravel と何が同じで何が違うのかを、Laravel を知っている人向けに 1 枚でつかむためのノート。
-状態: current（`go.laravel.com` v0.2.0 の同梱 docs と照合済み）
+状態: current（公式 docs v0.2.0 と照合済み）
+出典: [installation](https://laravel.com/go/docs/installation)・[development](https://laravel.com/go/docs/development)
 
 ## 一言でいうと
 
@@ -46,7 +47,7 @@ PHP 版の移植というより、**「Laravel にあるもの一式を、Go の
 
 ## 1 本の処理の見た目
 
-Laravel の Controller の `store` に当たるものはこう書く（同梱 docs `handlers.md` より）。
+Laravel の Controller の `store` に当たるものはこう書く（公式 docs [handlers](https://laravel.com/go/docs/handlers) より）。
 
 ```go
 func Store(r *web.Request) *web.Response {

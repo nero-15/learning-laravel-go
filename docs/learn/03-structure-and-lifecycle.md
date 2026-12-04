@@ -1,7 +1,8 @@
 # 03. ディレクトリ構成と要求の流れ
 
 `laravel new --go` が作るアプリの、どこに何があるかと、起動から 1 本の要求が返るまでの流れ。
-状態: current（`go.laravel.com` v0.2.0 の同梱 docs `structure.md`・`lifecycle.md` と照合済み）
+状態: current（公式 docs v0.2.0 と照合済み）
+出典: [structure](https://laravel.com/go/docs/structure)・[lifecycle](https://laravel.com/go/docs/lifecycle)
 
 ## ディレクトリ構成
 
