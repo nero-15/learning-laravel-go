@@ -1,3 +1,5 @@
+@AGENTS.md
+
 # Claude Code Configuration — learning-laravel-go
 
 ## Project Overview
