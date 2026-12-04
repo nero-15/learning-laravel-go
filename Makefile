@@ -5,7 +5,7 @@ SHELL := /bin/sh
 HAS_GO   := $(wildcard go.mod)
 HAS_NODE := $(wildcard package.json)
 
-.PHONY: help setup check verify docs-check gates-test go-check node-check
+.PHONY: help setup check verify docs-check gates-test go-check node-check env up dev down down-volumes logs
 
 help: ## このヘルプ
 	@grep -E '^[a-z-]+:.*## ' $(MAKEFILE_LIST) | awk -F':.*## ' '{printf "  %-12s %s\n", $$1, $$2}'
@@ -13,6 +13,31 @@ help: ## このヘルプ
 setup: ## git のフックを有効にする（クローンしたら 1 回）
 	git config core.hooksPath .githooks
 	@echo "core.hooksPath = .githooks"
+
+env: ## .env を作り APP_KEY を入れる（無ければ。Docker の中で生成するので手元に Go は要らない）
+	@test -f .env || cp .env.example .env
+	@if grep -q '^APP_KEY=$$' .env; then \
+		key="$$(docker compose run --rm --no-deps -T app key:generate --show | tail -1)"; \
+		test -n "$$key" || { echo "APP_KEY の生成に失敗" >&2; exit 1; }; \
+		sed -i.bak "s#^APP_KEY=\$$#APP_KEY=$$key#" .env && rm -f .env.bak; \
+		echo "APP_KEY を .env に入れた"; \
+	fi
+
+up: env ## 全部を Docker で立てる（本番と同じイメージ・http://localhost:8080）
+	docker compose up -d --build --wait
+
+dev: ## DB だけ Docker で立て、手元の laravel dev で動かす（ホットリロード・http://127.0.0.1:8000）
+	docker compose up -d --wait postgres
+	laravel dev
+
+down: ## 止める（データは残る）
+	docker compose down
+
+down-volumes: ## 止めて DB のデータも消す
+	docker compose down --volumes
+
+logs: ## Docker のログを追う
+	docker compose logs -f app queue scheduler
 
 check: gates-test docs-check go-check node-check ## 1 反復の停止条件
 	@echo "check: 緑"
