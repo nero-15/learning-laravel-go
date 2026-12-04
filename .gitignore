@@ -1,14 +1,24 @@
-# 秘密とローカルの設定
+# Laravel Go の生成物どおり
+/app
+/node_modules
+/.vite
+/public/build
+/public/hot
+/bootstrap/ssr
+/storage/framework/air
+/storage/framework/air-queue
+
+# 秘密とローカルの設定（.env.example だけはコミットする）
 .env
 .env.*
 !.env.example
 .claude/settings.local.json
 
-# 生成物・依存
-/tmp/
-node_modules/
+# ローカルの SQLite
+/storage/*.sqlite
+/storage/*.sqlite-*
+
+# 道具の出力
 coverage.out
 __pycache__/
-
-# OS
 .DS_Store
