@@ -1,0 +1,14 @@
+# adr — 意思決定の記録
+
+このリポジトリの設計上の決定（ADR = Architecture Decision Record）の一覧と、起票の作法。
+状態: current（ADR を足したら 1 行足す）
+
+## 一覧
+
+- [0001-laravel-go-conventions-first.md](0001-laravel-go-conventions-first.md) — コードの形は Laravel Go の作法に従い、開発の決まりは最小限にする
+
+## 起票の作法
+
+- ファイル名は `NNNN-kebab-case.md`。冒頭に `状態:`（提案 / 採用 / 置き換え済み）と日付。
+- 節は「背景・決定・結果（得るもの / 失うもの）」。
+- **本文は書き換えない。** 決定を変えるときは新しい ADR を立て、古い方の状態を「置き換え済み（ADR-NNNN）」にする。

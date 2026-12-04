@@ -1,0 +1,11 @@
+#!/bin/sh
+# コミットメッセージの 1 行目を Conventional Commits（<type>: <説明>）に限る。
+first="$(head -n 1 "$1")"
+case "$first" in
+  Merge*|Revert*|fixup!*|squash!*) exit 0 ;;
+esac
+if ! printf '%s' "$first" | grep -Eq '^(feat|fix|refactor|docs|test|chore|perf|ci)(\([a-z0-9._-]+\))?!?: .+'; then
+  echo "commit-msg: 1 行目は '<type>: <説明>'（type = feat|fix|refactor|docs|test|chore|perf|ci）" >&2
+  echo "  いま: $first" >&2
+  exit 1
+fi

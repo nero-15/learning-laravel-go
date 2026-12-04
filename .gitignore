@@ -1,0 +1,14 @@
+# 秘密とローカルの設定
+.env
+.env.*
+!.env.example
+.claude/settings.local.json
+
+# 生成物・依存
+/tmp/
+node_modules/
+coverage.out
+__pycache__/
+
+# OS
+.DS_Store

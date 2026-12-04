@@ -1,0 +1,32 @@
+# docs — ドキュメント目次
+
+learning-laravel-go の学習ノートと開発の決まり。**このページが docs の唯一の入口**で、`docs/` の全ファイルはここから辿れる（`make check` が機械で確かめる）。
+状態: current（docs の全 .md の目次。足したら 1 行足す）
+
+## learn/ — Laravel を知っている人のための Laravel Go 入門（上から順に読む）
+
+正は `go.laravel.com` に同梱の英語の docs（`$(go env GOMODCACHE)/go.laravel.com@v0.2.0/docs/`）。ここはそれを Laravel との対比で日本語にまとめたもの。版を上げたら照合し直す。
+
+1. [01-what-is-laravel-go.md](learn/01-what-is-laravel-go.md) — 何者か・何が入っているか・PHP 版と根本的に違う 5 点・動かし方
+2. [02-php-to-go.md](learn/02-php-to-go.md) — context・エラーの戻り値・常駐プロセス・一覧への登録。Laravel の部品との対応表と Go の言葉
+3. [03-structure-and-lifecycle.md](learn/03-structure-and-lifecycle.md) — ディレクトリ構成・起動の順番・1 本の要求の流れ（図）
+4. [04-http.md](learn/04-http.md) — ルート・ハンドラ・検証・応答・Inertia・認可
+5. [05-models-and-database.md](learn/05-models-and-database.md) — モデル・問い合わせ・書き込み・migration・seed
+6. [06-async.md](learn/06-async.md) — task・`r.Background`・queue・workflow の使い分け
+7. [07-testing.md](learn/07-testing.md) — `go test` の機能テストと DB の扱い
+
+## development/ — 開発の決まり
+- [01-dna.md](development/01-dna.md) — 五原則と停止条件（`make check`）
+- [02-roadmap.md](development/02-roadmap.md) — 全体図とマイルストーン（M0〜M2）
+
+## adr/ — 意思決定の記録
+- [README.md](adr/README.md) — ADR の一覧と起票の作法
+
+## 書き方のルール
+
+- **1 つのことは 1 か所にだけ書き、ほかからはリンクする。**
+- ファイル名は `NN-kebab-case.md` か `README.md`（ADR は `NNNN-kebab-case.md`）。**ファイルを足したら、このページに 1 行足す。**
+- **冒頭の 1 文で何の文書かを言い、8 行以内に `状態:` の行**を置く —— `current`＝実物と照合済み ／ `確定`＝決定でロック ／ `ドラフト`＝未確定を含む ／ `生成物`＝コマンドが作る。
+- 結論が先、理由が後。用語は初出で説明する。わからないことは推測で埋めず「未確定」と書く。
+
+リンク切れ・入口から辿れない .md・ファイル名・`状態:` の行は `scripts/gates/check_docs.py`（`make check`）が落とす。

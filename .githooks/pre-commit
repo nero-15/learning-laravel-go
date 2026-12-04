@@ -1,0 +1,20 @@
+#!/bin/sh
+# コミットの前に: 秘密の混入（gitleaks）と、ステージした .go の整形漏れを止める。
+set -e
+root="$(git rev-parse --show-toplevel)"
+
+if command -v gitleaks >/dev/null 2>&1; then
+  gitleaks git --staged --no-banner --redact "$root"
+else
+  echo "pre-commit: gitleaks が無いので秘密の検査を飛ばした（brew install gitleaks）" >&2
+fi
+
+go_files="$(git diff --cached --name-only --diff-filter=ACMR -- '*.go')"
+if [ -n "$go_files" ]; then
+  unformatted="$(cd "$root" && echo "$go_files" | xargs gofmt -l)"
+  if [ -n "$unformatted" ]; then
+    echo "pre-commit: 整形されていない .go がある（gofmt -w で直す）:" >&2
+    echo "$unformatted" >&2
+    exit 1
+  fi
+fi
