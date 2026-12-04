@@ -57,8 +57,9 @@ docs-check: ## docs のリンク・孤児・ファイル名・状態の行
 gates-test: ## 検査スクリプト自身のテスト
 	@python3 -m unittest discover -s scripts/gates -q
 
-go-check: ## Go の整形・vet・テスト（go.mod があるとき）
+go-check: ## Go の整形・vet・テスト（go.mod があるとき。テスト用の DB は Docker で立てる）
 ifneq ($(HAS_GO),)
+	@docker compose up -d --wait postgres >/dev/null 2>&1 || { echo "go-check: Docker の postgres を立てられない（Docker は動いている？）" >&2; exit 1; }
 	@test -z "$$(gofmt -l .)" || { gofmt -l .; echo "gofmt: 整形されていないファイルがある" >&2; exit 1; }
 	go vet ./...
 	go test ./...
