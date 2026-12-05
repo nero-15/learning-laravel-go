@@ -19,8 +19,9 @@ learning-laravel-go の学習ノートと開発の決まり。**このページ�
 
 ## development/ — 開発の決まり
 - [01-dna.md](development/01-dna.md) — 五原則と停止条件（`make check`）
-- [02-roadmap.md](development/02-roadmap.md) — 全体図とマイルストーン（M0〜M2）
+- [02-roadmap.md](development/02-roadmap.md) — 全体図とマイルストーン（M0〜M3）
 - [03-m2-voxel-world.md](development/03-m2-voxel-world.md) — M2 の設計: みんなで積む 3D ボクセルの世界（全体図・データ・マイルストーンごとの詳しい設計 M2-1〜M2-4。実装は保留）
+- [04-m3-matchday.md](development/04-m3-matchday.md) — M3 の設計: Matchday（workflow が進行する架空トーナメントの速報盤。全体図・データ・画面・M3-1〜M3-6 の詳しい設計）
 
 ## adr/ — 意思決定の記録
 - [README.md](adr/README.md) — ADR の一覧と起票の作法
