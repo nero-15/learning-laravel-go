@@ -2,7 +2,7 @@
 
 「応答を待たせたくない仕事」を Laravel Go でどこに置くかと、PHP の Laravel には無い 2 つの道具（task と workflow）。
 状態: current（公式 docs v0.2.0 と照合済み）
-出典: [tasks](https://laravel.com/go/docs/tasks)・[context](https://laravel.com/go/docs/context)・[queues](https://laravel.com/go/docs/queues)・[workflows](https://laravel.com/go/docs/workflows)
+出典: [tasks](https://laravel.com/go/docs/tasks)（ticks を含む）・[context](https://laravel.com/go/docs/context)・[queues](https://laravel.com/go/docs/queues)・[workflows](https://laravel.com/go/docs/workflows)
 
 ## 結論: どれを使うか
 
@@ -128,6 +128,64 @@ decision, err := run.WaitFor(token)   // 別の所が workflow.Resume で値を�
 
 承認の画面のハンドラが `workflow.Resume` を呼べば、続きが流れる。
 
+```go
+resumed, err := workflow.Resume(r, token, workflows.Approved)
+if err != nil {
+	return web.Fail(err)
+}
+if resumed == workflow.ResumeNotFound { // その token を待つ未完了の run が無い（もう決まった・二度押し）
+	return web.Abort(http.StatusNotFound)
+}
+```
+
+- 戻り値は `ResumeDelivered`（届いた）か `ResumeNotFound`（何も保存しない）。トランザクションの中では確定を待つ `ResumeOnCommit`。
+- 1 つの token を持てる未完了の run は 1 本だけ。token にはレコードの ID を入れる（`workflow.Token[T]` を返す関数を 1 つ作り、workflow とハンドラの両方から呼ぶと、値の型もコンパイラが確かめる）。
+
+### 時間つきで待つ — `run.WaitWithin`
+
+```go
+decision, decided, err := run.WaitWithin(token, 3*24*time.Hour)
+if err != nil {
+	return err
+}
+if !decided { // 時間切れ
+	return run.Do("escalate", a.escalate)
+}
+```
+
+「誰も押さなければ既定のまま進む」の最小形。テストでは `client.Travel` で時間を越えてから前進させる。
+
+### 待つ前に届いた値 — `workflow.ClaimToken`
+
+run が待ちに着く前に `Resume` が来ると、まだ誰も token を持っていないので `ResumeNotFound` になる。開始のときに token を確保しておけば、届いた値は着いた順に取っておかれる。
+
+```go
+id, err := workflow.ClaimToken(workflows.ChargedFor(order.ID)).
+	Start(r, workflows.ChargeOrder{OrderID: order.ID})
+```
+
+### 何度も受け取る — `run.Inbox`
+
+`WaitFor` は 1 回きり。投票・返信・子の処理の結果のように**値が何度も来る**ときは、token の受け箱を開く。`Next` は次の値が来るまで止まり、着いた順に返す（`NextWithin` は時間つき）。
+
+```go
+votes := run.Inbox(VotesFor(a.ExpenseID))
+for len(approvers) < 2 {
+	vote, ok, err := votes.NextWithin(5 * 24 * time.Hour)
+	// ...
+}
+```
+
+送る側はふつうの `workflow.Resume`。時間切れになった読み取りは記録されるので、後の前進でも同じ所で抜ける（遅れて届いた値は失われず、次の `Next` で返る）。
+
+### 同じ物の run を 2 本立てない — `workflow.StartOnce`
+
+```go
+started, err := workflow.StartOnce(r, key, workflows.ApproveExpense{ExpenseID: expenseID})
+```
+
+鍵を持つ未完了の run があれば何も保存せず、その run を返す（`started.Outcome` が `StartedNew` か `StartedExisting`）。run が終われば鍵は放される。フォームの二度押しや webhook の二重配送への備え。Laravel（PHP）の `ShouldBeUnique` の workflow 版。
+
 ### 動いている run があるときの変更
 
 | 変更 | 動いている run への影響 |
@@ -135,6 +193,28 @@ decision, err := run.WaitFor(token)   // 別の所が workflow.Resume で値を�
 | step を足す / 消す | 安全 |
 | step の名前を変える | 新しい名前で**もう一度流れる**（副作用のある step は改名しない） |
 | 流れを書き直す | 新しい workflow の型を作り、古い run が終わるまで古い型を残す |
+
+## tick — 各プロセスの中で一定間隔に
+
+PHP は要求ごとにプロセスが終わるので、メモリに貯めてまとめて書く、ができなかった。Laravel Go はプロセスが常駐するのでできる。
+
+```go
+// bootstrap/app.go の Options
+Ticks: []laravel.Tick{
+	{
+		Name:          "flush-view-counts",
+		Every:         10 * time.Second,
+		When:          func(host laravel.Host) bool { return host.IsServer() },
+		Run:           flushViewCounts,
+		RunOnShutdown: true, // 止まるとき、処理中の要求・job が終わった後にもう 1 回流す
+	},
+},
+```
+
+- 走るのは `serve`・各 queue worker・`WithTicks() bool` を持つ常駐コマンド。テストやスケジューラーでは勝手には走らない（テストは `client.Tick("名前")`）。
+- **全プロセスがそれぞれ流す。** 全体で 1 回だけ・決まった時刻にやる仕事はスケジューラーへ。
+- 間隔は前の回が終わってから数えるので重ならない。`Jitter` で揃って走るのを散らせる。
+- 落ちれば最後の間隔ぶんは失われる。**失ってよい値だけ**をこの形にする（閲覧数など）。
 
 ## 次に読む
 

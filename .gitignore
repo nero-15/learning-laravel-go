@@ -14,7 +14,8 @@
 !.env.example
 .claude/settings.local.json
 
-# 道具の出力
+# 道具の出力・作業用の一時置き場
+/tmp/
 coverage.out
 __pycache__/
 .DS_Store
