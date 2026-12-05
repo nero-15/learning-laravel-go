@@ -8,6 +8,7 @@
 - [0001-laravel-go-conventions-first.md](0001-laravel-go-conventions-first.md) — コードの形は Laravel Go の作法に従い、開発の決まりは最小限にする
 - [0002-docker-for-local-and-production.md](0002-docker-for-local-and-production.md) — 手元の環境も本番のイメージも Docker で作る（PostgreSQL 17・Go 1.27.4・Node 26.14.0）
 - [0003-matchday-as-the-capstone.md](0003-matchday-as-the-capstone.md) — 締めの成果物を Matchday（workflow が進行する架空トーナメントの速報盤）にする。M2 は保留のまま
+- [0004-ui-sdk-go-react-kit.md](0004-ui-sdk-go-react-kit.md) — UI の部品は UI SDK の go-react kit を使う（版を固定・部品に手を入れない）
 
 ## 起票の作法
 

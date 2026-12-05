@@ -190,11 +190,13 @@ UI の部品を [shadcn/laravel-starter-kits](https://github.com/shadcn/laravel-
 | `handlers/dashboard/dashboard.go`・`routes/web.go` | `/` を Dashboard に差し替える |
 | `docs/adr/0004-*.md` | 「UI の部品は UI SDK の go-react kit を使う」。得るもの: 公式の雛形の fork なので ADR-0001 と矛盾しない。失うもの: β 版への依存 |
 
-#### 確かめること（実装の前に）
+#### 確かめること（実装の前に）— 結果（2026-12-05）
 
-- [ ] kit に無い部品（table など）を UI SDK から足す手順があるか。無ければ、表は素の `<table>` に Tailwind を当てる（部品を自作の層にしない）。
-- [ ] `vp check`（lint・整形）が kit の部品でも緑か。落ちるなら `components/ui/**` を整形の対象から外すのでなく、原因を 1 行ずつ見て決める。
-- [ ] Welcome の地形（`vgpu`）を残すか。M2 を取り下げたなら `vgpu`・`@vgpu/wgsl`・`wgslVitePlugin`・`resources/js/welcome/`・`tsconfig` の型を消す。
+- [x] kit に無い部品: `@ui-sdk/react` には `tabs`・`progress`・`meter` があるが **table は無い**。表は素の `<table>` に Tailwind を当てる。
+- [x] `vp check` は kit の部品のままで緑（除外は要らない）。
+- [x] Welcome の地形: M2 は保留のまま残すので、`vgpu` ごと残し、Welcome は `/welcome` に移す（`/` は Dashboard）。
+- [x] kit の `app.css` は `shadcn/tailwind.css` を読むので、`shadcn` を devDependencies に固定の版で入れる。
+- [x] サイドバーの項目は、ページができたマイルストーンで足す（今は Dashboard だけ。無いページへのリンクを置かない）。接続の状態の badge は M3-4 で足す。
 
 #### テスト（終了条件）
 
