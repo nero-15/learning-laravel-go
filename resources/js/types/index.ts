@@ -1,4 +1,6 @@
+import type { Text } from '@/hooks/use-translate';
+
 export type BreadcrumbItem = {
-    title: string;
+    title: Text;
     href: string;
 };

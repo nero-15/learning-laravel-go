@@ -5,7 +5,7 @@ SHELL := /bin/sh
 HAS_GO   := $(wildcard go.mod)
 HAS_NODE := $(wildcard package.json)
 
-.PHONY: help setup check verify docs-check gates-test go-check node-check env up dev down down-volumes logs
+.PHONY: help setup check verify docs-check gates-test go-check node-check env up dev down down-volumes logs chaos
 
 help: ## このヘルプ
 	@grep -E '^[a-z-]+:.*## ' $(MAKEFILE_LIST) | awk -F':.*## ' '{printf "  %-12s %s\n", $$1, $$2}'
@@ -23,12 +23,15 @@ env: ## .env を作り APP_KEY を入れる（無ければ。Docker の中で生
 		echo "APP_KEY を .env に入れた"; \
 	fi
 
-up: env ## 全部を Docker で立てる（本番と同じイメージ・http://localhost:8080）
+up: env ## 全部を Docker で立てる（本番と同じイメージ・http://localhost:8000）
 	docker compose up -d --build --wait
 
-dev: ## DB だけ Docker で立て、手元の laravel dev で動かす（ホットリロード・http://127.0.0.1:8000）
-	docker compose up -d --wait postgres
+dev: ## DB と Reverb だけ Docker で立て、手元の laravel dev で動かす（ホットリロード・http://127.0.0.1:8000）
+	docker compose up -d --wait postgres reverb
 	laravel dev
+
+chaos: ## 大会の途中で worker を強制終了し、記録が壊れないことを確かめる（make up の後に）
+	@scripts/chaos.sh
 
 down: ## 止める（データは残る）
 	docker compose down
@@ -62,6 +65,7 @@ ifneq ($(HAS_GO),)
 	@docker compose up -d --wait postgres >/dev/null 2>&1 || { echo "go-check: Docker の postgres を立てられない（Docker は動いている？）" >&2; exit 1; }
 	@test -z "$$(gofmt -l .)" || { gofmt -l .; echo "gofmt: 整形されていないファイルがある" >&2; exit 1; }
 	go vet ./...
+	@test ! -f package.json || npm run build >/dev/null
 	go test ./...
 else
 	@echo "go-check: go.mod が無いので飛ばす（M1 から有効）"

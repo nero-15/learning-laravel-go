@@ -1,24 +1,34 @@
 import { Head } from '@inertiajs/react';
-import { TrophyIcon } from 'lucide-react';
 
-import { Card, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
+import { Board } from '@/components/matchday/board';
+import { StartTournament } from '@/components/matchday/start-tournament';
+import { useTranslate } from '@/hooks/use-translate';
+import type { BoardProps } from '@/types/matchday';
 
-export default function Dashboard() {
+export default function Dashboard({ tournament, ...board }: BoardProps) {
+    const { t } = useTranslate();
+
     return (
         <>
-            <Head title="Dashboard" />
-            <div className="flex flex-1 flex-col gap-4 p-4">
-                <Card>
-                    <CardHeader>
-                        <CardTitle className="flex items-center gap-2">
-                            <TrophyIcon className="size-5" />
-                            大会はまだ無い
-                        </CardTitle>
-                        <CardDescription>大会が始まると、ここに進行中の試合と勝ち上がり表が出る。</CardDescription>
-                    </CardHeader>
-                </Card>
-            </div>
+            <Head title={t('Dashboard')} />
+            {tournament ? <Board key={tournament.id} tournament={tournament} {...board} /> : <Empty />}
         </>
+    );
+}
+
+function Empty() {
+    const { t } = useTranslate();
+
+    return (
+        <div className="mx-auto flex max-w-md flex-1 flex-col items-start justify-center gap-4 p-6">
+            <h1 className="text-2xl font-semibold tracking-tight">{t('No tournament yet')}</h1>
+            <p className="text-muted-foreground">
+                {t(
+                    'Eight invented teams, seven matches, about six minutes. Workflows play it, and every score arrives here live.',
+                )}
+            </p>
+            <StartTournament />
+        </div>
     );
 }
 
