@@ -1,9 +1,12 @@
 # 手元の環境を丸ごと Docker で立てる。本番と同じイメージ・同じ順番（DB → migrate → app / queue / scheduler）。
-#   make up    — 全部を立てる（アプリは http://localhost:8080）
-#   make dev   — DB だけ立て、アプリは手元の laravel dev（ホットリロード・http://127.0.0.1:8000）
+#   make up    — 全部を立てる（アプリは http://localhost:8000・生中継の WebSocket は 8080）
+#   make dev   — DB と Reverb だけ立て、アプリは手元の laravel dev（ホットリロード・http://127.0.0.1:8000）
 #   make down  — 止める（データは volume に残る）
 x-app: &app
-    build: .
+    build:
+        context: .
+        args:
+            VITE_REVERB_APP_KEY: &reverb-key matchday-local
     image: learning-laravel-go:local
     env_file:
         - path: .env
@@ -11,8 +14,16 @@ x-app: &app
     environment:
         APP_ENV: production
         APP_DEBUG: 'false'
-        APP_URL: http://localhost:8080
+        APP_URL: http://localhost:8000
         DATABASE_URL: postgres://postgres@postgres/laravel
+        # 手元の Reverb だけで使うダミーの鍵（127.0.0.1 の外からは届かない）。
+        BROADCAST_CONNECTION: reverb
+        REVERB_APP_ID: matchday
+        REVERB_APP_KEY: *reverb-key
+        REVERB_APP_SECRET: matchday-local-secret
+        REVERB_HOST: reverb
+        REVERB_PORT: 8080
+        REVERB_SCHEME: http
     depends_on:
         migrate:
             condition: service_completed_successfully
@@ -46,17 +57,26 @@ services:
     app:
         <<: *app
         ports:
-            - '127.0.0.1:8080:8000'
+            - '127.0.0.1:8000:8000'
         restart: unless-stopped
 
     queue:
         <<: *app
-        command: ['queue:work']
+        command: ['queue:work', '--concurrency=8', '--sleep=1']
         restart: unless-stopped
 
     scheduler:
         <<: *app
         command: ['schedule:work']
+        restart: unless-stopped
+
+    # 公式の決まりで手元専用。本番は Laravel Cloud の Reverb などに替える。
+    reverb:
+        <<: *app
+        command: ['reverb:start', '--host=0.0.0.0', '--port=8080']
+        depends_on: {}
+        ports:
+            - '127.0.0.1:8080:8080'
         restart: unless-stopped
 
 volumes:

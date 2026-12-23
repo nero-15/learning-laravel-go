@@ -1,14 +1,6 @@
 package routes
 
-import (
-	"go.laravel.com/routing"
-	"go.laravel.com/web"
+import "go.laravel.com/routing"
 
-	"app/models"
-)
-
-func Channels(channel *routing.Channels) {
-	channel.Private("example-channel", func(_ *web.Request, _ *models.User) (bool, error) {
-		return true, nil
-	})
-}
+// Channels is empty: every Matchday channel is public.
+func Channels(*routing.Channels) {}

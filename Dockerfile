@@ -6,14 +6,20 @@ WORKDIR /src
 COPY package.json package-lock.json ./
 RUN npm ci
 COPY . .
+# VITE_* は画面のビルドで焼き込まれるので、ここで渡す（公開してよい値だけ）。
+ARG VITE_REVERB_APP_KEY
+ARG VITE_REVERB_HOST=localhost
+ARG VITE_REVERB_PORT=8080
+ARG VITE_REVERB_SCHEME=http
 RUN npm run build
 
 FROM golang:1.27.4-bookworm AS binary
 WORKDIR /src
 COPY go.mod go.sum ./
-RUN go mod download
+RUN --mount=type=cache,target=/go/pkg/mod go mod download
 COPY . .
-RUN CGO_ENABLED=0 go build -trimpath -ldflags="-s -w" -o /out/app .
+RUN --mount=type=cache,target=/go/pkg/mod --mount=type=cache,target=/root/.cache/go-build \
+    CGO_ENABLED=0 go build -trimpath -ldflags="-s -w" -o /out/app .
 
 # シェルも管理者も無い実行イメージ（利用者 nonroot = 65532）。
 FROM gcr.io/distroless/static-debian12:nonroot
