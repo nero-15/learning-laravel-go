@@ -9,6 +9,7 @@
 - [0002-docker-for-local-and-production.md](0002-docker-for-local-and-production.md) — 手元の環境も本番のイメージも Docker で作る（PostgreSQL 17・Go 1.27.4・Node 26.14.0）
 - [0003-matchday-as-the-capstone.md](0003-matchday-as-the-capstone.md) — 締めの成果物を Matchday（workflow が進行する架空トーナメントの速報盤）にする。M2 は保留のまま
 - [0004-ui-sdk-go-react-kit.md](0004-ui-sdk-go-react-kit.md) — UI の部品は UI SDK の go-react kit を使う（版を固定・部品に手を入れない）
+- [0005-laravel-go-v0-5-and-newsroom.md](0005-laravel-go-v0-5-and-newsroom.md) — v0.5.0 に上げ、多言語・AI の戦評（既定は 0 円の定型文）・機能フラグを足す
 
 ## 起票の作法
 

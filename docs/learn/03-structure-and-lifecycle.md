@@ -57,7 +57,7 @@ flowchart TD
   MR --> B["本文を読む（壊れている・大きすぎるならここで失敗）"]
   B --> HD["ハンドラ → *web.Response"]
   HD -->|"web.Fail(err) / panic"| ER["エラーを応答に描画"]
-  HD --> OUT["ミドルウェアを逆順に戻る → 書き出す → r.OnFinish → ログ"]
+  HD --> OUT["ミドルウェアを逆順に戻る → 書き出す → r.AfterResponse → ログ"]
   ER --> OUT
 ```
 

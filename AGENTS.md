@@ -14,6 +14,11 @@ A learning project for Laravel for Go. Notes for Laravel (PHP) developers live i
 - `models/` — Database models (and `CurrentUser`).
 - `services/` — Application services built in `services.New` and accessed via `services.From(ctx)`.
 - `commands/` — Console commands and scheduled tasks.
+- `actions/` — Domain operations shared by handlers, workflows, and commands.
+- `sim/` — Pure functions that decide every tournament from its seed. No I/O.
+- `workflows/` — Durable workflows that play matches and tournaments.
+- `agents/` & `support/newsroom/` — The match reporter, and its template provider that needs no API key.
+- `features/`, `lang/`, `locales/` — Feature flags, translations shared with the frontend, and language choice.
 - `jobs/` — Queued jobs.
 - `events/` & `listeners/` — Application events and listeners.
 - `database/` — Migrations, seeders, and factories.
